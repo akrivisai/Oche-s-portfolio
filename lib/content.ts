@@ -432,6 +432,7 @@ export const FOOTER = '© 2026 Ameh Matthew Oche · Designed and built with care
 
 export const NAV_LINKS = [
   { href: '#work', label: 'Work' },
+  { href: '#exposr', label: 'Exposr' },
   { href: '#ventures', label: 'Ventures' },
   { href: '#design-study', label: 'Design study' },
   { href: '#recognition', label: 'Recognition' },

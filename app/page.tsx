@@ -2,6 +2,7 @@ import { Nav } from '@/components/Nav';
 import { Hero } from '@/components/Hero';
 import { Impact } from '@/components/Impact';
 import { SelectedWork } from '@/components/SelectedWork';
+import { FeaturedBuild } from '@/components/FeaturedBuild';
 import { Ventures } from '@/components/Ventures';
 import { DesignStudy } from '@/components/DesignStudy';
 import { Capabilities } from '@/components/Capabilities';
@@ -18,6 +19,7 @@ export default function Page() {
         <Hero />
         <Impact />
         <SelectedWork />
+        <FeaturedBuild />
         <Ventures />
         <DesignStudy />
         <Capabilities />
