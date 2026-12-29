@@ -1,0 +1,47 @@
+{
+  "title": "Akrivis Academia in three tiers",
+  "tiers": [
+    { "id": "client", "tier": "Client", "name": "React web app", "note": "Runs in the student’s phone browser. Keeps unsent answers in IndexedDB, the browser’s own storage." },
+    { "id": "server", "tier": "Server", "name": "Cloudflare and Supabase", "note": "Cloudflare delivers the app. Supabase checks who is calling and passes the call on." },
+    { "id": "data", "tier": "Data store", "name": "Supabase Postgres", "note": "Holds the tests, papers and answers. The exam rules run here, as database functions." }
+  ],
+  "calls": [
+    {
+      "client": { "name": "Opens the app", "note": "The browser asks for the site" },
+      "out": { "sent": "The page address", "back": "The app’s pages and code" },
+      "server": { "name": "Cloudflare", "note": "Sends files only. No database call." }
+    },
+    {
+      "client": { "name": "Signs in", "note": "With the code from the email" },
+      "out": { "sent": "Email address and 6-digit code", "back": "A sign-in token" },
+      "server": { "name": "Supabase Edge Function", "code": "verify-code" },
+      "in": { "sent": "A hash of the email address", "back": "How many tries are left" },
+      "data": { "name": "Sign-in records" }
+    },
+    {
+      "client": { "name": "Starts the test", "note": "Taps Start" },
+      "out": { "sent": "Token, test ID and phone ID", "back": "Questions, options and end time, without the right answers" },
+      "server": { "name": "Supabase Data API", "code": "start_attempt" },
+      "in": { "sent": "Student ID, test ID and phone ID", "back": "That student’s paper" },
+      "data": { "name": "Tests and papers" }
+    },
+    {
+      "client": { "name": "Answers a question", "note": "Saved on the phone first" },
+      "out": { "sent": "Token, and each answer with its option, order and time", "back": "How many were new" },
+      "server": { "name": "Supabase Data API", "code": "save_responses" },
+      "in": { "sent": "The student ID and those answers", "back": "New rows added" },
+      "data": { "name": "Answers", "note": "Added to, never overwritten" }
+    },
+    {
+      "client": { "name": "Submits", "note": "Once every answer has gone" },
+      "out": { "sent": "Token, attempt ID and time spent", "back": "Submitted, with the time" },
+      "server": { "name": "Supabase Data API", "code": "submit_attempt" },
+      "in": { "sent": "Student ID, attempt ID and time spent", "back": "The attempt, marked submitted" },
+      "data": { "name": "Attempts" }
+    }
+  ],
+  "tradeoff": [
+    "The trade-off: answers are saved on the phone first, then sent, so losing the network doesn’t lose them.",
+    "The cost: the server can be behind, so it still counts answers that arrive up to 24 hours after the close."
+  ]
+}

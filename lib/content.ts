@@ -217,6 +217,8 @@ export type Venture = {
   points: string[];
   // TODO: add the public URL for each venture.
   url?: string;
+  // A page on this site about the venture.
+  page?: { href: string; label: string };
 };
 
 export const VENTURES: Venture[] = [
@@ -228,6 +230,7 @@ export const VENTURES: Venture[] = [
       'Paying lecturer customers.',
       'Scaled to 11,000 concurrent exam sessions before free-tier infrastructure limits forced a re-architecture.',
     ],
+    page: { href: '/work/academia', label: 'See the architecture' },
   },
 ];
 
