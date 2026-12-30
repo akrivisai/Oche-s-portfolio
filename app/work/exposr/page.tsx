@@ -181,8 +181,8 @@ export default function ExposrCaseStudy() {
 
           <Section num="05" title="The solution">
             <p>
-              Five tabs, each modelled on an app people already use without thinking, plus in-app readers so nothing ever opens
-              the chat tool.
+              Six tabs. Five are modelled on apps people already use without thinking; the sixth, Do, turns what I learned into
+              something I did. In-app readers mean nothing ever opens the chat tool.
             </p>
             <div className="cs-rows" role="list">
               {TABS.map((t) => (
@@ -202,6 +202,10 @@ export default function ExposrCaseStudy() {
               <b>Every report is re-set natively.</b> A converter strips each report’s HTML down to its meaning (headings, lists,
               tables, links), and the app sets it in its own type. YouTube links become playable cards.
             </p>
+            <p>
+              <b>Learning has to end in doing.</b> A skill moves from learned to rehearsed, applied and proven. It only counts as
+              applied once a real mission is handed in with proof, and as proven once that work produced a result.
+            </p>
           </Section>
         </div>
 
@@ -211,6 +215,12 @@ export default function ExposrCaseStudy() {
           </Reveal>
           <Reveal>
             <ShotFigure shot={SHOTS.plan} />
+          </Reveal>
+          <Reveal>
+            <ShotFigure shot={SHOTS.doing} />
+          </Reveal>
+          <Reveal>
+            <ShotFigure shot={SHOTS.desktop} />
           </Reveal>
         </div>
 
@@ -230,7 +240,7 @@ export default function ExposrCaseStudy() {
 
           <Section num="07" title="Architecture">
             <p>
-              Two nightly agents keep one database current, and a server turns it into the phone app. Data flows down to the
+              A set of scheduled agents keeps one database current, and a server turns it into the phone app. Data flows down to the
               phone each morning; my actions flow back up to the source apps each night.
             </p>
             <ol className="cs-flow" aria-label="Data flow from the AI routines to the phone">
@@ -270,7 +280,8 @@ export default function ExposrCaseStudy() {
 
           <Section num="09" title="Delivery">
             <p>
-              Three production releases on 25 November 2026, each driven by my review of the one before. I worked AI-native:
+              Three production releases on 25 November 2026, then four more by 3 December, each driven by what the last one
+              missed. I worked AI-native:
               I acted as PM and design lead, and an AI coding agent wrote the code under my direction.
             </p>
             <ol className="cs-timeline">

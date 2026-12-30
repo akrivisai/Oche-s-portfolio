@@ -7,17 +7,17 @@ export const EXPOSR = {
   eyebrow: 'Featured build · 2026',
   headline: 'My AI research routines, one tap from the home screen.',
   summary:
-    'Seven AI routines researched for me every night, and their work sat in seven separate places, mostly long text, behind a chat tool. Exposr turns all of it into one picture-first phone app: story rings, video, a reels feed and one-tap actions that flow back to the source systems overnight.',
+    'Seven AI routines researched for me every night, and their work sat in seven separate places, mostly long text, behind a chat tool. Exposr turns all of it into one picture-first phone app: story rings, video, a reels feed and one-tap actions that flow back to the source systems overnight. It has since grown a way to act on what I learn: three real missions a week, each handed in with proof.',
   tags: ['Product strategy', 'UX design', 'AI agents', 'Next.js', 'Supabase', 'PWA'],
   stats: [
     { value: '7', label: 'Nightly routines in one app' },
-    { value: '5', label: 'Tabs, each modelled on a familiar app' },
+    { value: '6', label: 'Tabs, from Today to Do' },
     { value: '369', label: 'Historical records migrated' },
-    { value: '3', label: 'Production releases in one day' },
+    { value: '8', label: 'Research routines feeding one Inbox' },
   ],
   meta: [
     { label: 'Role', value: 'Product owner, PM and designer' },
-    { label: 'Shipped', value: '25 November 2026' },
+    { label: 'Shipped', value: '25 November 2026, last release 3 December' },
     { label: 'Platform', value: 'Next.js PWA · Supabase · scheduled AI agents' },
     { label: 'Built with', value: 'Claude Code as engineering partner' },
   ],
@@ -25,13 +25,13 @@ export const EXPOSR = {
 
 export type Shot = { src: string; width: number; height: number; alt: string; caption: string };
 
-export const SHOTS: Record<'morning' | 'reels' | 'plan', Shot> = {
+export const SHOTS: Record<'morning' | 'reels' | 'plan' | 'doing' | 'desktop', Shot> = {
   morning: {
     src: '/work/exposr/morning.png',
     width: 1984,
     height: 1322,
     alt: 'Three phone screens: the Today tab with story rings and a lesson video card, a Morning Brief story slide, and the Watch tab with chapter chips.',
-    caption: 'The morning ritual: Today, a Morning Brief story slide, and Watch with chapter chips that jump to the key moments.',
+    caption: 'The morning ritual, as first released: Today, a Morning Brief story slide, and Watch with chapter chips that jump to the key moments.',
   },
   reels: {
     src: '/work/exposr/reels.png',
@@ -46,6 +46,20 @@ export const SHOTS: Record<'morning' | 'reels' | 'plan', Shot> = {
     height: 1322,
     alt: 'Two phone screens: a month calendar with a dot per drop and a day’s reports listed, and the Grow profile with the 26-week path.',
     caption: 'Calendar shows a dot per drop and lists a day’s reports; Grow shows the profile and the 26-week path to technical PM.',
+  },
+  doing: {
+    src: '/work/exposr/do.png',
+    width: 1984,
+    height: 1322,
+    alt: 'Three phone screens: the Do tab with this week’s missions and a question about what happened after the last one, a suggested mission with steps and a finish line, and Watch paused until the week’s missions are picked.',
+    caption: 'Do, with sample missions: the week at a glance, a mission with its steps and finish line, and Watch paused until three missions are picked.',
+  },
+  desktop: {
+    src: '/work/exposr/desktop.png',
+    width: 2392,
+    height: 1446,
+    alt: 'The Do tab on a laptop: a sidebar with every section, this week’s missions on the left, and on the right what has shipped and each can-do with its stage.',
+    caption: 'On a laptop, a sidebar replaces the tabs and Do uses two columns. Each can-do shows whether it’s learned, rehearsed, applied or proven.',
   },
 };
 
@@ -107,10 +121,11 @@ export const RESEARCH_NOTE =
 
 export const TABS = [
   { name: 'Today', like: 'Instagram', what: 'Story rings for the day’s drops, today’s lesson as a video card, the week’s scoreboard, habit tiles, drafts ready to send and a visual feed.' },
+  { name: 'Do', like: 'a sprint board', what: 'What I finish learning becomes a can-do. I pick three missions a week, each with a day and an if-then plan, and hand in proof. A week later the app asks what happened.' },
   { name: 'Watch', like: 'YouTube', what: 'Today’s lesson with chapter chips that jump to the key moments, plus what’s coming up and what came before.' },
   { name: 'Reels', like: 'TikTok', what: 'A full-screen feed across eight pillars: faith, worship, mind, money, character, craft, builder and founder. A pause card every 15 reels asks what I’ll act on.' },
   { name: 'Calendar', like: 'GitHub’s contribution graph', what: 'A dot per kind of drop, open to-dos and habits; tap a day to see its reports.' },
-  { name: 'Grow', like: 'LinkedIn', what: 'Profile, the 26-week path to technical PM, two bets, every draft, the idea board and a 41-concept Founder Glossary.' },
+  { name: 'Grow', like: 'LinkedIn', what: 'Profile, the 26-week path to technical PM, two bets, every draft, the idea board, courses built on request and a 41-concept Founder Glossary.' },
 ];
 
 export const DECISIONS = [
@@ -136,8 +151,8 @@ export const DECISIONS = [
   },
   {
     decision: 'Auth and secrets',
-    chose: 'Passcode, signed cookie, service-role-only database functions',
-    why: 'One user doesn’t need accounts. Row-level security is on with no public access, and secrets never pass through the AI chat: they’re set directly in the platform.',
+    chose: 'Passcode, then a passkey or authenticator code',
+    why: 'One user doesn’t need accounts, but the app holds private things. A second step is asked for every seven days on each device, with one-time recovery codes as the way back in. Row-level security is on with no public access, and secrets never pass through the AI chat: they’re set directly in the platform.',
   },
   {
     decision: 'Reports in the app',
@@ -154,14 +169,30 @@ export const DECISIONS = [
     chose: 'Calm progress over streaks',
     why: 'Rings and dots never reset, and a pause card asks what I’ll act on. The aim is progress, not time spent.',
   },
+  {
+    decision: 'Turning learning into action',
+    chose: 'A lock, not a nudge',
+    why: 'New lessons, Watch and Reels pause until I’ve picked three missions for the week, or when three are overdue. Review, the Inbox and the faith pages never lock, and nothing locks if the database can’t be reached.',
+  },
+  {
+    decision: 'Where the speech models run',
+    chose: 'On the phone',
+    why: 'Whisper can transcribe a recording on the phone itself, and Piper reads aloud. The first voice model took over 45 seconds a question on my phone; Piper is about five times faster.',
+  },
+  {
+    decision: 'Research on a free tier',
+    chose: 'Many small jobs, spread across models',
+    why: 'Free limits differ by model and change often, so each job tries a list of models and spaces out its calls. About 18 requests a day run eight research routines.',
+  },
 ];
 
 export const FLOW = [
   { name: 'Nightly AI routines', note: 'Brief, PM lesson, stories, agency desk, ideas and scans: seven drops a day, each written to its own database.' },
-  { name: 'Sync agent · 03:17', note: 'Copies only changed records, re-sets report HTML as a safe tree, and writes my ticks and answers back to the source apps.' },
-  { name: 'Reels curator · 03:41', note: 'Adds about 12 verified reels a night, weighted by what I save.' },
-  { name: 'Supabase Postgres', note: 'A mirror of every record, an outbox of my actions, and reels. Row-level security is on, and only the server can call it.' },
-  { name: 'Next.js server on Vercel', note: 'Merges the bundled history with live rows and builds each screen behind a passcode.' },
+  { name: 'Sync agent · 03:47 and 08:47', note: 'Copies only changed records, re-sets report HTML as a safe tree, and writes my ticks and answers back to the source apps.' },
+  { name: 'Builder agents · 02:51 to 04:13', note: 'A course builder stays three lessons ahead, a coach checks my proof and suggests missions, a curator adds about 12 verified reels, and each founder story becomes a carousel.' },
+  { name: 'Research routines · through the day', note: 'Eight routines search, score each find against my brief and post it to the Inbox with a key I can revoke.' },
+  { name: 'Supabase Postgres', note: 'A mirror of every record, an outbox of my actions, reels, courses, missions and the Inbox. Row-level security is on, and only the server can call it.' },
+  { name: 'Next.js server on Vercel', note: 'Merges the bundled history with live rows and builds each screen behind two-step sign-in.' },
   { name: 'Phone · installable PWA', note: 'Stories, reels, readers and one-tap ticks, with an offline copy via the service worker.' },
 ];
 
@@ -177,6 +208,10 @@ export const RELEASES = [
   { name: 'Command centre', what: 'Four tabs, story rings, the database mirror, nightly sync, passcode auth and the installable app.', why: 'The original problem' },
   { name: 'Redesign', what: 'A new design system, mark, type, icons and dark mode.', why: 'My own critique that v1 looked generic' },
   { name: 'Reels, glossary, everything in-app', what: 'The reels feed across eight pillars, a curator agent, 41 founder concepts, a native report reader, and in-app quizzes and answers.', why: 'Some drops still opened the chat tool, and I wanted founder literacy alongside PM skills' },
+  { name: 'Recall, not re-reading', what: 'Daily review cards scheduled with FSRS, warm-up questions before each lesson, weekly work critiqued against a rubric, voice practice with feedback, and opt-in reminders.', why: 'Research into how people learn. Seeing something again isn’t the same as remembering it' },
+  { name: 'Courses and stories', what: 'Name a topic and get a visual course, one lesson a day. Each night’s founder story is also set as a LinkedIn carousel, with licence-checked photos.', why: 'Topics the nightly PM lessons didn’t cover' },
+  { name: 'Inbox and two-step sign-in', what: 'Every update in one place, scored, with repeats dropped and deadlines first. Passkeys, an authenticator app and recovery codes at the door.', why: 'The app icon showed a 4, and nothing in the app said what the four were' },
+  { name: 'Do, and a desktop layout', what: 'Can-dos, three missions a week, proof checked overnight, and the lock. On a laptop, a sidebar replaces the tabs.', why: 'The app was teaching me more than I was using' },
 ];
 
 export const HOW_I_RAN_IT = [
@@ -191,15 +226,15 @@ export const RESULTS = [
   'The write-back loop works: a habit ticked on the phone is saved at once and written back to its source app overnight.',
   'Real morning briefs, exposure scans and opportunity scans render natively, with playable video.',
   'The nightly sync runs on schedule and sends only what changed.',
+  'The execution loop has run end to end: a mission picked, done, handed in with proof and checked overnight.',
 ];
 
 export const RESULTS_NOTE =
-  'Exposr went live on 25 November 2026, so the usage metrics need a few weeks of data. I’ll report them against the targets above.';
+  'Exposr went live on 25 November 2026, and it’s still running. Usage against the targets above is the next thing to report.';
 
 export const NEXT = [
-  { b: 'Sunday weekly review:', t: 'a story-style recap of the week with one reflection question.' },
-  { b: 'Push notifications', t: 'for waiting drafts and the morning drop.' },
-  { b: 'Search across everything', t: 'with Postgres full-text search.' },
+  { b: 'Usage against the targets:', t: 'the morning check, days opened and drafts sent, measured since launch.' },
+  { b: 'Search across everything', t: 'with Postgres full-text search. Only the Inbox has search today.' },
 ];
 
 export const SAAS_NOTE =
