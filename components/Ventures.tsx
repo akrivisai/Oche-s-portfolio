@@ -1,4 +1,5 @@
-import { ArrowUpRight, GraduationCap, Briefcase } from 'lucide-react';
+import Link from 'next/link';
+import { ArrowRight, ArrowUpRight, GraduationCap, Briefcase } from 'lucide-react';
 import { Reveal } from './Reveal';
 import { VENTURES } from '@/lib/content';
 
@@ -35,6 +36,11 @@ export function Ventures() {
                     </ul>
                   ) : null}
                   <div style={{ flex: 1 }} />
+                  {v.page ? (
+                    <Link href={v.page.href} className="project-expand" style={{ alignSelf: 'flex-start' }}>
+                      {v.page.label} <ArrowRight size={14} aria-hidden="true" />
+                    </Link>
+                  ) : null}
                   {v.url ? (
                     <a href={v.url} target="_blank" rel="noopener noreferrer" className="project-expand" style={{ alignSelf: 'flex-start', textDecoration: 'none' }}>
                       Visit {v.name} <ArrowUpRight size={14} aria-hidden="true" />

@@ -960,3 +960,83 @@ footer.foot {
 
 .cs-end { padding: 48px 0 24px; border-top: 1px solid var(--border); }
 .cs-end .btn-primary svg { width: 14px; height: 14px; }
+
+/* ---------- Three-tier diagram (/work/academia) ---------- */
+.tiers-hero { margin-bottom: clamp(36px, 4.5vw, 56px); }
+.tiers-hero h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); }
+.tiers-hero .lede { margin-bottom: 0; }
+
+.tiers {
+  --tier-client: color-mix(in oklab, #7FA6D6 13%, var(--surface));
+  --tier-server: color-mix(in oklab, var(--accent) 13%, var(--surface));
+  --tier-data: color-mix(in oklab, #7DB893 13%, var(--surface));
+  --hop: minmax(190px, 1.15fr);
+  --col: minmax(0, 1fr);
+  position: relative; margin: 0 0 40px;
+}
+.is-client { --tier: var(--tier-client); }
+.is-server { --tier: var(--tier-server); }
+.is-data { --tier: var(--tier-data); }
+
+.tiers-heads, .tier-call { display: grid; grid-template-columns: var(--col) var(--hop) var(--col) var(--hop) var(--col); }
+.tiers-head { grid-row: 1; padding: 22px 20px 26px; background: var(--tier); border-radius: 16px 16px 0 0; }
+.tiers-head.is-client { grid-column: 1; }
+.tiers-head.is-server { grid-column: 3; }
+.tiers-head.is-data { grid-column: 5; }
+.tiers-tier { font-family: var(--serif); font-size: 1.75rem; line-height: 1.1; letter-spacing: -0.015em; color: var(--text); }
+.tiers-name { margin-top: 8px; font-size: 15px; font-weight: 500; color: var(--text); }
+.tiers-head p { margin: 6px 0 0; font-size: 14px; line-height: 1.5; color: var(--text-muted); }
+
+.tiers-calls { list-style: none; margin: 0; padding: 0; }
+/* the columns run behind every row, so the three tiers read as one block each */
+.tier-call { position: relative; align-items: center; min-height: 132px; }
+.tier-node { position: relative; z-index: 1; align-self: stretch; display: flex; flex-direction: column; justify-content: center; padding: 10px 14px; background: var(--tier); }
+.tier-node > * { position: relative; margin-inline: 14px; }
+.tier-node::before { content: ""; position: absolute; inset: 9px 14px; border-radius: 12px; background: var(--bg); border: 1px solid var(--border-strong); }
+.tier-call:last-child > .tier-node { padding-bottom: 14px; border-radius: 0 0 16px 16px; }
+.tier-gap { grid-column: 5; align-self: stretch; background: var(--tier); }
+.tier-where { display: none; }
+.tier-name { font-size: 15.5px; font-weight: 500; line-height: 1.35; color: var(--text); }
+.tier-code { align-self: flex-start; margin-top: 4px; font-size: 13px; color: var(--text-muted); }
+.tier-note { margin-top: 4px; font-size: 13.5px; line-height: 1.4; color: var(--text-muted); }
+
+.tier-arrow { position: relative; z-index: 2; align-self: stretch; display: grid; grid-template-rows: 1fr 22px 1fr; padding: 6px 14px; text-align: center; }
+.tier-sent { font-size: 14.5px; line-height: 1.4; color: var(--text); display: flex; align-items: flex-end; justify-content: center; text-wrap: balance; }
+.tier-line { position: relative; margin: 0 -28px; color: var(--accent); }
+.tier-line::before { content: ""; position: absolute; left: 0; right: 7px; top: 10px; height: 2px; background: currentColor; }
+.tier-line svg { position: absolute; right: -4px; top: 0; width: 22px; height: 22px; transform: rotate(-90deg); }
+.tier-back { font-size: 13.5px; line-height: 1.4; color: var(--text-muted); }
+
+.tiers figcaption { margin-top: 32px; font-family: var(--serif); font-size: clamp(1.1rem, 1.65vw, 1.3rem); line-height: 1.5; color: var(--text); }
+.tiers figcaption span { display: block; }
+.tiers figcaption span + span { color: var(--text-muted); }
+
+.tiers-foot { display: flex; justify-content: space-between; align-items: center; gap: 32px; padding: 28px 0 72px; border-top: 1px solid var(--border); }
+.tiers-foot p { margin: 0; max-width: 62ch; font-size: 15px; line-height: 1.6; color: var(--text-muted); }
+.tiers-files { display: flex; gap: 12px; flex: none; }
+.tiers-files svg { width: 15px; height: 15px; }
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (max-width: 960px) {
+  .tiers-heads { display: flex; flex-direction: column; gap: 10px; margin-bottom: 40px; }
+  .tiers-head { border-radius: 14px; padding: 18px; }
+  .tiers-tier { font-size: 1.4rem; }
+  .tiers-calls { display: flex; flex-direction: column; gap: 40px; }
+  .tier-call { display: flex; flex-direction: column; align-items: stretch; min-height: 0; }
+  .tier-node, .tier-call:last-child > .tier-node { padding: 16px 18px; border-radius: 14px; }
+  .tier-node > * { margin-inline: 0; }
+  .tier-node::before { content: none; }
+  .tier-gap { display: none; }
+  .tier-where { display: block; margin-bottom: 4px; font-size: 13.5px; color: var(--text-muted); }
+  .tier-name { font-size: 17px; }
+  .tier-code { font-size: 14px; }
+  .tier-note { font-size: 14.5px; }
+  .tier-arrow { grid-template-columns: 22px 1fr; grid-template-rows: auto auto; column-gap: 16px; padding: 12px 18px; text-align: left; }
+  .tier-line { grid-column: 1; grid-row: 1 / span 2; margin: -12px 0; height: auto; }
+  .tier-line::before { left: 10px; right: auto; top: 0; bottom: 7px; width: 2px; height: auto; }
+  .tier-line svg { left: 0; right: auto; top: auto; bottom: -4px; transform: none; }
+  .tier-sent, .tier-back { grid-column: 2; display: block; font-size: 15px; text-wrap: pretty; }
+  .tier-back { margin-top: 4px; font-size: 14.5px; }
+  .tiers-foot { flex-direction: column; align-items: flex-start; }
+}
